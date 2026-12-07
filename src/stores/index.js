@@ -65,5 +65,51 @@ export const useBestiaireStore = defineStore('creatures', {
       },
     ],
   }),
-
+  getters: {
+    favorites(state) {
+      return state.Bestiaire.filter(
+        creature => creature.isFavorite
+      )
+    },
+  
+    favoriteCount() {
+      return this.favorites.length
+    },
+  
+    totalPV() {
+      return this.favorites.reduce(
+        (total, creature) => total + creature.PV,
+        0
+      )
+    },
+  
+    totalATK() {
+      return this.favorites.reduce(
+        (total, creature) => total + creature.ATK,
+        0
+      )
+    },
+  
+    averageATK() {
+      if (this.favoriteCount === 0) return 0
+  
+      return (
+        this.totalATK /
+        this.favoriteCount
+      ).toFixed(1)
+    }
+  },
+  
+actions:{
+  toggleFavoriteById(id) {
+    const creature = this.Bestiaire.find((item) => item.id === id);
+  if (!creature) return;
+  creature.isFavorite = !creature.isFavorite;
+  },
+  deleteOneById(id) {
+    const index = this.Bestiaire.findIndex((item) => item.id === id);
+  if (index === -1) return;
+  this.Bestiaire.splice(index, 1);
+  }
+}
 })

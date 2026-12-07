@@ -2,6 +2,9 @@
 defineProps({
   creature: Object
 });
+import {useBestiaireStore} from '../../stores/index.js';
+
+const store = useBestiaireStore();
 </script>
 <template>
     <!-- Affichage d'une créature -->
@@ -43,6 +46,7 @@ defineProps({
               <button
               type="button"
               class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
+              @click='store.toggleFavoriteById(creature.id)'
             >
               ♥ En favori
             </button>
@@ -50,7 +54,7 @@ defineProps({
                 type="button"
                 aria-label="Bannir La Chose des roseaux"
                 class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
-              >
+                @click='store.deleteOneById(creature.id)'>
                 ✕ Bannir
               </button>
             </div>
