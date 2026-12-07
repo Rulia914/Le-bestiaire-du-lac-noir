@@ -1,5 +1,4 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import BestiaireView from '../views/BestiaireView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -8,6 +7,11 @@ const router = createRouter({
       path: '/',
       name: 'Bestiaire',
       component: () => import('../views/BestiaireView.vue'),
+    },
+    {
+      path: '/Invoquer',
+      name: 'Invocation',
+      component: () => import('../views/InvocationView.vue'),
     },
   ],
 })

@@ -58,7 +58,7 @@ const store = useBestiaireStore();
         class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
         @click="store.toggleFavoriteById(creature.id)"
       >
-        ♡ Ajouter aux favoris
+        ♡ Mettre en favori
       </button>
       <button
         type="button"
