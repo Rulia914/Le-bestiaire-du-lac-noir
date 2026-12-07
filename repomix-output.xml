@@ -1,0 +1,1666 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+Documents/
+  GPS.md
+  schema-composants.png
+  template.html
+src/
+  assets/
+    main.css
+  router/
+    index.js
+  stores/
+    index.js
+  views/
+    components/
+      CreatureCard.vue
+      CreatureList.vue
+      FavoriteAside.vue
+    BestiaireView.vue
+  App.vue
+  main.js
+.gitignore
+index.html
+jsconfig.json
+package.json
+README.md
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="Documents/GPS.md">
+# GPS : le Bestiaire du Lac Noir
+
+Un GPS ne conduit pas à ta place. Il te dit dans quelle direction aller, et pourquoi. Le trajet, c'est toi qui le fais.
+
+Les directions sont dans l'ordre. Chacune a quatre repères :
+
+- **Cap** : ce que tu fais ;
+- **Pourquoi** : le sens de cette étape ;
+- **Tu y es quand** : un signe observable que tu peux vérifier toi-même ;
+- **Où chercher** : la rubrique de la documentation officielle à consulter.
+
+Tu as déjà croisé une bonne partie de ce trajet avec l'exercice du panier. Si tu es perdu·e, repense à ce que tu y as fait.
+
+**La règle du trajet.** On installe d'abord toute la chaîne de mise en ligne, avec une page quasi vide. Ensuite, chaque direction se termine de la même façon : *un commit, un envoi, une vérification en ligne*. Tu ne découvres jamais un problème de déploiement le dernier jour.
+
+---
+
+## Direction 0 — Repérer le terrain
+
+**Cap** : ouvre `template.html` dans ton navigateur. Prends une feuille. Dessine les deux écrans. Entoure ce qui se répète, ce qui change quand on clique, et ce qui est partagé entre les deux écrans.
+
+**Pourquoi** : avant de construire, on regarde la carte. Un bon découpage se prépare sur papier.
+
+**Tu y es quand** : tu peux lister (1) les deux écrans, qui seront deux routes, (2) les blocs qui se répètent, (3) les informations qui décrivent un monstre, (4) les chiffres du résumé qui se déduisent d'autres données.
+
+**Où chercher** : rien à chercher ici. Observe.
+
+---
+
+## Partie A — L'environnement
+
+## Direction 1 — Un projet versionné, en local
+
+**Cap** : crée un nouveau projet avec l'outil de génération officiel, avec un gestionnaire de paquets. Vérifie que la page de départ s'affiche en local. Initialise le suivi de versions et décide de ce qui ne doit **pas** être suivi (les dépendances, le dossier produit par la compilation). Fais ton premier commit.
+
+**Pourquoi** : une base propre, vérifiée avant d'ajouter quoi que ce soit, évite de chercher un bug de départ au milieu du reste. Et un historique lisible, c'est ta mémoire de travail.
+
+**Tu y es quand** : l'application démarre en local. L'historique montre un premier commit avec un message clair. Les dossiers inutiles n'y figurent pas.
+
+**Où chercher** : vuejs.org (démarrage rapide), git-scm.com (les bases de Git, ignorer des fichiers).
+
+## Direction 2 — Un dépôt distant, une branche de référence
+
+**Cap** : crée un dépôt sur GitHub et envoie-y ton projet. Décide du rôle de ta branche principale : c'est elle qui représente « ce qui est en ligne ». Si tu travailles sur d'autres branches, décide quand et comment elles rejoignent la principale.
+
+**Pourquoi** : le dépôt distant est ta sauvegarde, ta preuve de travail, et le point de départ de la mise en ligne automatique.
+
+**Tu y es quand** : ton code est visible sur GitHub. Tu peux le récupérer dans un autre dossier et le faire démarrer.
+
+**Où chercher** : docs.github.com (créer un dépôt, envoyer un projet existant), git-scm.com (branches).
+
+## Direction 3 — La mise en ligne continue
+
+**Cap** : relie ton dépôt à Vercel ou à Netlify (choisis, et sois prêt·e à justifier). Indique à l'hébergeur comment fabriquer ton site et où se trouve le résultat. Fais en sorte qu'un changement sur ta branche principale déclenche tout seul une nouvelle mise en ligne.
+
+**Pourquoi** : la mise en ligne n'est pas une corvée de la dernière heure. C'est un réflexe qui te prévient dès qu'un problème apparaît.
+
+**Tu y es quand** : tu changes un texte visible, tu l'envoies, et il apparaît à l'adresse publique sans rien faire d'autre. Tu sais où lire le journal de fabrication si ça échoue.
+
+**Attention, piège classique** : « ça marche chez moi, mais pas en ligne ». Le serveur de l'hébergeur ne ressemble pas à ton poste : demande-toi ce qui peut différer (le nom exact des fichiers, la version de l'outillage, les fichiers absents du dépôt).
+
+**Où chercher** : la documentation de l'hébergeur choisi (déployer un projet Vite), vite.dev (déployer un site statique).
+
+---
+
+## Partie B — La route 1 : le bestiaire
+
+## Direction 4 — La première route et sa vue
+
+**Cap** : ajoute le routeur. Déclare **une** route, celle de l'écran principal. L'écran est un composant à part entière : c'est la *vue* de cette route. Choisis un mode de navigation compatible avec un hébergement statique. Fais en sorte que la vue soit **chargée seulement quand on en a besoin**, et pas dès le démarrage. L'application racine ne garde que l'en-tête et la zone où la vue s'affiche. Place dans la vue le contenu du template, tel quel.
+
+**Pourquoi** : une vue est une unité qu'on peut charger, tester et remplacer toute seule. Le chargement à la demande évite de faire télécharger à tout le monde ce que personne n'a encore demandé.
+
+**Tu y es quand** : la page affiche le bestiaire en local et en ligne. Dans le résultat de la fabrication du site, ta vue est dans **son propre fichier**, distinct du fichier principal. Tu sais expliquer en une phrase quand le chargement à la demande est utile, et quand il ne l'est pas.
+
+**Où chercher** : router.vuejs.org (premiers pas, chargement paresseux des routes, modes d'historique), vite.dev (compilation de production).
+
+## Direction 5 — Découper la vue en composants
+
+**Cap** : transforme les blocs répétés et les zones de la vue en composants. Pose-toi la question pour chacun : « de quoi est-il responsable ? » Ne mélange pas la mise en page et la logique. Pour l'instant, tout reste en contenu fixe.
+
+**Pourquoi** : un bon composant fait une chose. Cela rend le code lisible, réutilisable, et facile à défendre.
+
+**Tu y es quand** : tu peux nommer chaque composant et dire en une phrase ce dont il est responsable. Aucun ne fait « un peu de tout ». La page est identique à avant, mais le code est découpé.
+
+**Où chercher** : vuejs.org (les composants, l'organisation de l'application).
+
+## Direction 6 — Concevoir la mémoire commune
+
+**Cap** : avant d'écrire du code, liste sur papier :
+1. les **données** qui doivent être retenues ;
+2. les **valeurs déduites** : ce qui peut se calculer à partir des données ;
+3. les **gestes** : ce qu'on peut faire pour changer les données.
+
+Pose-toi cette question : « où vit l'information *est favori* ? » Il y a plusieurs réponses défendables. Choisis-en une, et prépare-toi à expliquer pourquoi. Pose-toi aussi celle-ci : « à quel moment cette mémoire est-elle mise en place, et est-ce qu'elle dépend d'un écran chargé à la demande ? »
+
+**Pourquoi** : c'est la décision la plus importante du défi. Si la mémoire est bien pensée, le reste devient simple. Et deux écrans chargés à des moments différents devront pourtant y accéder.
+
+**Tu y es quand** : tu as trois listes sur papier, et tu peux expliquer pourquoi chaque élément est dans la liste où il est. Le nombre de favoris, est-ce une donnée ou une valeur déduite ? Tu sais dire pourquoi la mémoire ne doit pas vivre à l'intérieur d'un écran.
+
+**Où chercher** : pinia.vuejs.org (concepts de base d'un store : état, valeurs calculées, actions).
+
+## Direction 7 — Remplir la mémoire de départ
+
+**Cap** : construis le store avec les monstres de départ du README. Pas de sauvegarde pour l'instant : on s'occupe seulement de la mémoire « vive ». Active-le au démarrage de l'application.
+
+**Pourquoi** : une chose à la fois. Si l'affichage marche d'abord avec des données fixes, tu sauras que le reste fonctionne.
+
+**Tu y es quand** : le store contient les six monstres, et tu peux les observer dans les outils de développement du navigateur.
+
+**Où chercher** : pinia.vuejs.org (définir un store), vue-devtools.
+
+## Direction 8 — Afficher le bestiaire
+
+**Cap** : fais lire la liste directement depuis le store. Pour chaque carte, une seule information est transmise de la liste vers la carte : le monstre lui-même.
+
+**Pourquoi** : c'est le seul passage de données qui a du sens ici, car il ne concerne qu'un seul monstre. Tout le reste est lu directement dans le store.
+
+**Tu y es quand** : les six cartes s'affichent avec les bonnes données, et tu peux dire pourquoi une seule donnée circule entre la liste et la carte. Commit, envoi, vérification en ligne.
+
+**Où chercher** : vuejs.org (rendu de listes, transmission de données à un composant).
+
+## Direction 9 — Les gestes : favori et bannir
+
+**Cap** : fais en sorte que chaque bouton appelle un geste du store, en désignant le monstre par son identifiant. Aucune information ne remonte par événement, et aucune donnée reçue n'est modifiée par la carte.
+
+**Pourquoi** : un geste qui vit dans le store fonctionne depuis n'importe quel composant. Plus de chaîne d'événements à construire, plus de risque de se perdre.
+
+**Tu y es quand** : tu cliques sur « favori » et tout se met à jour partout, sans rechargement. Tu cliques sur « bannir » et le monstre disparaît de la liste.
+
+**Attention, piège classique** : quand tu récupères quelque chose du store, est-ce un lien vivant ou une photo prise à un instant ? Demande-toi aussi ce que fait ton geste de suppression : il modifie le contenu d'une liste, ou il en remplace la liste entière ?
+
+**Où chercher** : pinia.vuejs.org (la section sur la déstructuration d'un store).
+
+## Direction 10 — Le résumé des favoris
+
+**Cap** : fais afficher par le résumé les valeurs déduites : le nombre de favoris, les totaux, la moyenne. Ces valeurs ne sont jamais stockées : elles se calculent à partir des données.
+
+**Pourquoi** : une valeur stockée peut devenir fausse si on oublie de la mettre à jour. Une valeur déduite est toujours juste.
+
+**Tu y es quand** : tu changes un favori et tous les chiffres suivent. Pense au cas particulier : que se passe-t-il quand il n'y a aucun favori ? Le résumé ne doit ni afficher « NaN » ni planter. La route 1 est terminée : commit, envoi, vérification en ligne.
+
+**Où chercher** : vuejs.org (propriétés calculées), pinia.vuejs.org (valeurs calculées dans un store).
+
+---
+
+## Partie C — La route 2 : le formulaire
+
+## Direction 11 — La deuxième route et sa vue
+
+**Cap** : déclare la deuxième route. Sa vue est elle aussi chargée à la demande. Mets-y d'abord le formulaire du template, sans fonctionnement. Ajoute dans l'en-tête de quoi passer d'un écran à l'autre, sans recharger la page. Cet en-tête reste en dehors des vues.
+
+**Pourquoi** : un routeur permet de passer d'un écran à l'autre sans recharger la page. Comme deux écrans ne se transmettent rien directement, c'est le store qui garde l'état commun.
+
+**Tu y es quand** :
+- tu mets un favori sur l'écran 1, tu vas sur l'écran 2 puis tu reviens : rien n'a bougé ;
+- dans l'onglet « Réseau » du navigateur, le fichier de la vue 2 n'est téléchargé que la **première fois** que tu y vas ;
+- en ligne, tu recharges la page directement sur l'écran 2 : elle s'affiche.
+
+**Où chercher** : router.vuejs.org (navigation, chargement paresseux des routes, modes d'historique), developer.mozilla.org (outils de développement, onglet Réseau).
+
+## Direction 12 — Le formulaire d'invocation
+
+**Cap** : relie chaque champ à une information saisie. Empêche l'envoi classique du formulaire. Applique les règles du README et affiche des erreurs claires près des champs. Quand tout est valide, ajoute le monstre dans le store, puis ramène l'utilisateur·rice à l'écran 1.
+
+**Pourquoi** : un formulaire est une porte d'entrée pour des données de l'extérieur. Il faut les vérifier avant de les laisser entrer dans ta mémoire commune.
+
+**Tu y es quand** : un formulaire invalide n'ajoute rien, un formulaire valide ajoute un monstre qui apparaît dans le bestiaire. Pose-toi une question : comment donner à un nouveau monstre un identifiant qui ne sera jamais en double ?
+
+**Où chercher** : vuejs.org (liaison de formulaires, gestion des événements), router.vuejs.org (navigation programmatique).
+
+## Direction 13 — Une mémoire qui survit
+
+**Cap** : garde l'état dans le navigateur pour qu'il survive à un rechargement. Décide ce qui doit être sauvegardé : tout, ou seulement une partie ? Prévois deux cas : un navigateur dont la mémoire est vide, et un navigateur qui contient des données d'une ancienne version.
+
+**Pourquoi** : une application qui oublie tout au rechargement n'est pas utilisable. Mais sauvegarder sans réfléchir ouvre la porte à des données périmées. Et ta mémoire doit être prête quelle que soit la porte d'entrée, y compris quand on arrive directement sur l'écran 2.
+
+**Tu y es quand** : tu bannis un monstre, tu invoques un autre, tu mets un favori, tu recharges : tout est là. Tu vides la mémoire du navigateur : l'application repart des monstres de départ sans planter. Tu ouvres directement l'adresse de l'écran 2 : la mémoire est la même.
+
+**Où chercher** : developer.mozilla.org (Web Storage), pinia.vuejs.org et la documentation du plugin de persistance.
+
+---
+
+## Direction 14 — Dernier tour de contrôle
+
+**Cap** : fais les scénarios suivants, un par un, **sur la version en ligne**, comme un·e utilisateur·rice qui découvre l'application.
+
+- [ ] Premier lancement avec une mémoire vide
+- [ ] Mettre les créatures n° 1 et n° 2 en favoris : les chiffres du résumé sont justes (2, 95, 30, 15.0)
+- [ ] Retirer un favori depuis la carte, puis depuis le résumé
+- [ ] Bannir un monstre qui est en favori
+- [ ] Retirer tous les favoris : aucun « NaN »
+- [ ] Invoquer un monstre valide, puis un monstre invalide
+- [ ] Recharger sur chaque écran
+- [ ] Naviguer entre les deux écrans sans perdre l'état
+- [ ] Onglet « Réseau » : le fichier de l'écran 2 n'arrive qu'à la première visite
+- [ ] Le dernier commit de la branche principale correspond bien à ce qui est en ligne
+
+**Pourquoi** : on découvre vite les bugs quand on joue les scénarios vraiment, pas quand on suppose que « ça marche ».
+
+**Tu y es quand** : tous les scénarios passent. Ensuite, prépare-toi à répondre à voix haute :
+- Que se passe-t-il entre mon envoi sur GitHub et l'apparition du changement en ligne ?
+- Pourquoi les vues sont-elles chargées à la demande, et pas la mémoire commune ?
+- Pourquoi les calculs du résumé sont-ils dans le store ?
+- Où vit l'information « est favori », et pourquoi ce choix ?
+- Que se passe-t-il quand j'ajoute un monstre depuis l'écran 2 ?
+- Pourquoi le routeur n'a-t-il pas besoin de transmettre de données entre les écrans ?
+- Que se passe-t-il au rechargement ? D'où viennent les données ?
+- Si je te demande d'ajouter un tri par attaque, où tu le mets ?
+
+## Bonus
+
+Les pistes facultatives du README : choisis-en une, cherche dans la documentation officielle, et explique ce que tu as trouvé.
+
+---
+
+## Panneaux de danger
+
+- Tu transmets de plus en plus de données entre composants : arrête-toi, relis la direction 6.
+- Les boutons « marchent » mais rien ne se met à jour : tes données sont-elles un lien vivant avec le store ?
+- Ça marche en local, mais la fabrication échoue en ligne : lis le journal de l'hébergeur avant de changer quoi que ce soit.
+- Le site en ligne ne change pas : as-tu envoyé sur la bonne branche ?
+- L'écran 2 devient blanc au rechargement en ligne : le mode de navigation est-il adapté à un hébergement statique ?
+- Ta vue chargée à la demande n'a pas son propre fichier après la fabrication : comment l'as-tu déclarée ?
+- Un onglet resté ouvert pendant une nouvelle mise en ligne ne parvient plus à charger un écran : les fichiers chargés à la demande ont changé de nom. Comment t'en rendrais-tu compte, et que verrait la personne ?
+- Un total affiche « NaN » : que se passe-t-il quand il n'y a rien à additionner ?
+- Tu ne sais plus pourquoi tu as fait un choix : tu auras du mal à le défendre. Écris-le en une phrase.
+
+---
+
+## Annexe : plan des routes et des composants
+
+Le schéma `schema-composants.png` (ou `.svg`) montre les routes, les vues chargées à la demande, les composants et la mémoire commune. À consulter **après** les directions 4 à 6, pas avant : le but est que tu fasses ton propre découpage, puis que tu compares.
+
+| Élément | Rôle (en une phrase) | Reçoit | Parle à la mémoire | Chargé |
+|---|---|---|---|---|
+| App (App.vue) | Racine : en-tête, navigation, zone de la vue | rien | non | au démarrage |
+| Routeur | Associe chaque adresse à une vue | — | non | au démarrage |
+| Mémoire commune (store) | Données, valeurs déduites, gestes | — | — | au démarrage |
+| Vue Bestiaire (route `/`) | Écran principal, assemble ses composants | rien | non | **à la demande** |
+| Liste (CreaturesList) | Parcourt les créatures et les confie aux cartes | rien | lit la liste | avec sa vue |
+| Carte (CreatureCard × n) | Montre une créature, offre favori et bannir | **une** créature | geste : basculer favori, bannir | avec sa vue |
+| Panneau (FavoritesAside) | Liste les favoris (ou « vide »), affiche nombre, totaux, moyenne | rien | lit favoris et valeurs calculées | avec sa vue |
+| Vue Invocation (route `/invoquer`) | Écran du formulaire | rien | non | **à la demande** |
+| Formulaire (InvocationForm) | Saisie, règles, erreurs, ajout | rien | geste : invoquer | avec sa vue |
+
+**À vérifier sur ton propre plan**
+- Les données descendent d'**un seul niveau**, uniquement pour afficher.
+- **Aucun événement** ne remonte vers un parent : les gestes vont directement à la mémoire.
+- Les totaux sont **calculés** dans la mémoire, jamais saisis ni recopiés.
+- Les deux écrans ne se parlent jamais : ils passent par la mémoire commune.
+- La mémoire est installée **au démarrage**, jamais à l'intérieur d'une vue chargée à la demande.
+</file>
+
+<file path="Documents/template.html">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Bestiaire du Lac Noir</title>
+    <!-- Template statique fourni : aucune logique, aucune donnée dynamique.
+         À toi de le transformer en application Vue. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              title: ["Creepster", "cursive"],
+              display: ['"Bebas Neue"', "sans-serif"],
+              type: ['"Special Elite"', "monospace"],
+            },
+            colors: {
+              abysse: "#050b0a",
+              lac: "#0d1f1c",
+              marais: "#1f4a42",
+              algue: "#6f9a5f",
+              papier: "#e8dcb8",
+              encre: "#2a1c10",
+              sang: "#a31d1d",
+              ocre: "#d9a441",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Creepster&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: radial-gradient(
+          ellipse at 50% -10%,
+          #1f4a42 0%,
+          #0d1f1c 45%,
+          #050b0a 100%
+        );
+        background-attachment: fixed;
+      }
+      /* Grain de pellicule */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0.22;
+        mix-blend-mode: screen;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+      }
+      /* Vignettage de l'écran de cinéma */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 51;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(0, 0, 0, 0.65) 100%
+        );
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes flicker {
+          0%,
+          100% {
+            opacity: 0.22;
+          }
+          50% {
+            opacity: 0.3;
+          }
+        }
+        body::before {
+          animation: flicker 5s ease-in-out infinite;
+        }
+      }
+      /* Papier jauni */
+      .paper {
+        background-color: #e8dcb8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+      }
+      /* Bords de pellicule */
+      .film {
+        background-color: #14120f;
+        background-image: radial-gradient(
+          circle,
+          rgba(232, 220, 184, 0.75) 4px,
+          transparent 5px
+        );
+        background-size: 20px 24px;
+        background-position: center;
+      }
+      .poster-title {
+        text-shadow: 3px 3px 0 #a31d1d;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen font-type text-lg text-papier">
+    <!-- ===== En-tête (présent sur tous les écrans) ===== -->
+    <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5"
+      >
+        <a href="#" class="block">
+          <span class="block font-display text-sm tracking-[0.4em] text-algue"
+            >UNE SÉANCE DE MINUIT</span
+          >
+          <span
+            class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
+            >Le Bestiaire du Lac Noir</span
+          >
+        </a>
+        <nav class="flex gap-3 font-display text-xl tracking-widest">
+          <a
+            href="#bestiaire"
+            class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
+            >Bestiaire</a
+          >
+          <a
+            href="#invocation"
+            class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+            >Invoquer</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <!-- ===== Écran 1 : le bestiaire ===== -->
+      <section id="bestiaire" class="grid gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <div class="mb-8 flex items-end justify-between">
+            <h1 class="poster-title font-title text-4xl text-ocre">Bestiaire</h1>
+            <p class="font-display text-xl tracking-widest text-algue">
+              6 créatures à l'affiche
+            </p>
+          </div>
+
+          <div class="grid gap-8 sm:grid-cols-2">
+          <!-- Carte 1 -->
+          <article
+            class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 01
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  La Chose des roseaux
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Marais</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « Ça bruisse dans les roseaux. Et ce n'est pas le vent. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">40</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">12</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">6</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
+            >
+              ♥ En favori
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir La Chose des roseaux"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          <!-- Carte 2 -->
+          <article
+            class="paper rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 02
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  Le Veilleur du phare
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Spectre</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « Son faisceau balaie le lac. Il cherche quelqu'un. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">55</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">18</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">4</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
+            >
+              ♥ En favori
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir Le Veilleur du phare"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          <!-- Carte 3 -->
+          <article
+            class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 03
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  L'Écailleux du lac noir
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Lac</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « Venue des profondeurs, elle n'a jamais pardonné aux baigneurs. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">80</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">25</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">15</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+            >
+              ♡ Ajouter aux favoris
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir L'Écailleux du lac noir"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          <!-- Carte 4 -->
+          <article
+            class="paper rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 04
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  La Momie du grenier
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Spectre</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « Enroulée de bandelettes, elle attend dans la poussière. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">35</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">15</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">20</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+            >
+              ♡ Ajouter aux favoris
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir La Momie du grenier"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          <!-- Carte 5 -->
+          <article
+            class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 05
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  Le Loup-garou du brouillard
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Bête</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « On l'entend hurler quand la brume monte du marais. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">120</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">22</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">18</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+            >
+              ♡ Ajouter aux favoris
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir Le Loup-garou du brouillard"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          <!-- Carte 6 -->
+          <article
+            class="paper rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  N° 06
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  Le Savant maudit
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >Savant</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              « Il voulait réveiller les morts. Il a réveillé pire. »
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">70</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">30</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">10</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+            >
+              ♡ Ajouter aux favoris
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir Le Savant maudit"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+          </div>
+        </div>
+
+        <!-- Résumé des favoris -->
+        <aside
+          class="relative h-fit border-y-4 border-abysse bg-abysse/80 px-9 py-5 lg:sticky lg:top-6"
+        >
+          <div class="film absolute inset-y-0 left-0 w-6" aria-hidden="true"></div>
+          <div class="film absolute inset-y-0 right-0 w-6" aria-hidden="true"></div>
+
+          <p class="font-display text-sm tracking-[0.4em] text-algue">
+            SÉANCE DE MINUIT
+          </p>
+          <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
+          <hr class="my-4 border-papier/20" />
+
+          <ul class="space-y-3">
+            <li class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-xl leading-5 text-ocre">La Chose des roseaux</p>
+                <p class="text-base text-papier/70">♥ 40 · ♠ 12</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Retirer La Chose des roseaux des favoris"
+                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+              >
+                ✕
+              </button>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-xl leading-5 text-ocre">Le Veilleur du phare</p>
+                <p class="text-base text-papier/70">♥ 55 · ♠ 18</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Retirer Le Veilleur du phare des favoris"
+                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+              >
+                ✕
+              </button>
+            </li>
+          </ul>
+
+          <p class="hidden text-papier/70">
+            Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
+          </p>
+
+          <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>FAVORIS</dt>
+              <dd class="text-ocre">2</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>PV TOTAUX</dt>
+              <dd class="text-ocre">95</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>ATTAQUE TOTALE</dt>
+              <dd class="text-ocre">30</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>ATTAQUE MOYENNE</dt>
+              <dd class="text-ocre">15.0</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- ===== Écran 2 : le formulaire d'invocation ===== -->
+      <section id="invocation" class="mx-auto mt-20 max-w-xl">
+        <h1 class="poster-title mb-8 font-title text-4xl text-ocre">
+          Invoquer une créature
+        </h1>
+
+        <form
+          class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
+        >
+          <span
+            class="absolute -top-5 right-4 rotate-6 border-4 border-sang bg-papier px-3 py-1 font-display text-xl tracking-widest text-sang"
+            >DOSSIER CONFIDENTIEL</span
+          >
+
+          <div>
+            <label for="nom" class="block font-display text-xl tracking-widest"
+              >Nom</label
+            >
+            <input
+              id="nom"
+              type="text"
+              placeholder="Ex. : L'Ombre du ponton"
+              class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+            />
+            <p class="mt-1 text-base text-sang">⚠ Le nom est obligatoire.</p>
+          </div>
+
+          <div>
+            <label for="type" class="block font-display text-xl tracking-widest"
+              >Type</label
+            >
+            <select
+              id="type"
+              class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+            >
+              <option>Lac</option>
+              <option>Marais</option>
+              <option>Spectre</option>
+              <option>Bête</option>
+              <option>Savant</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label for="pv" class="block font-display text-xl tracking-widest"
+                >♥ PV</label
+              >
+              <input
+                id="pv"
+                type="number"
+                class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="atk" class="block font-display text-xl tracking-widest"
+                >♠ Attaque</label
+              >
+              <input
+                id="atk"
+                type="number"
+                class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="def" class="block font-display text-xl tracking-widest"
+                >♦ Défense</label
+              >
+              <input
+                id="def"
+                type="number"
+                class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="legende"
+              class="block font-display text-xl tracking-widest"
+              >Légende (facultatif)</label
+            >
+            <textarea
+              id="legende"
+              rows="3"
+              placeholder="Une phrase qui fait frissonner…"
+              class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5">
+            <button
+              type="submit"
+              class="border-2 border-sang bg-sang px-5 py-2 font-display text-2xl tracking-widest text-papier hover:brightness-110"
+            >
+              ☠ Invoquer
+            </button>
+            <a href="#bestiaire" class="text-encre/70 hover:text-sang"
+              >← Retour au bestiaire</a
+            >
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===== Pied de page ===== -->
+    <footer class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center">
+      <p class="font-title text-3xl text-ocre">— Fin ? —</p>
+      <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+        EAFC Charlemagne · Défi Framework côté client
+      </p>
+    </footer>
+  </body>
+</html>
+</file>
+
+<file path="src/stores/index.js">
+import { defineStore } from 'pinia'
+
+export const useBestiaireStore = defineStore('creatures', {
+  state: () => ({
+    Bestiaire: [
+      {
+        id: 1,
+        name: 'La Chose des roseaux',
+        type: 'Marais',
+        PV: 40,
+        ATK: 12,
+        DEF: 6,
+        legende: "Ça bruisse dans les roseaux. Et ce n'est pas le vent.",
+        isFavorite: false,
+      },
+      {
+        id: 2,
+        name: 'Le Veilleur du phare',
+        type: 'Spectre',
+        PV: 55,
+        ATK: 18,
+        DEF: 4,
+        legende: "Son faisceau balaie le lac. Il cherche quelqu'un.",
+        isFavorite: false,
+      },
+      {
+        id: 3,
+        name: "L'Écailleux du Lac noir",
+        type: 'Lac',
+        PV: 80,
+        ATK: 25,
+        DEF: 15,
+        legende: "Venue des profondeurs, elle n'a jamais pardonné aux plongeurs.",
+        isFavorite: false,
+      },
+      {
+        id: 4,
+        name: 'La Momie du grenier',
+        type: 'Spectre',
+        PV: 35,
+        ATK: 15,
+        DEF: 20,
+        legende: 'Enroulée de bandelettes, elle attend dans la poussière.',
+        isFavorite: false,
+      },
+      {
+        id: 5,
+        name: 'Le Loup-garou du brouillard',
+        type: 'Bête',
+        PV: 120,
+        ATK: 22,
+        DEF: 18,
+        legende: "On l'entend hurler quand la brume monte du marais.",
+        isFavorite: false,
+      },
+      {
+        id: 6,
+        name: 'Le Savant maudit',
+        type: 'Savant',
+        PV: 70,
+        ATK: 30,
+        DEF: 10,
+        legende: 'Il voulait réveiller les morts. Il a réveillé pire.',
+        isFavorite: false,
+      },
+    ],
+  }),
+
+})
+</file>
+
+<file path="src/views/components/CreatureCard.vue">
+<script setup>
+import { useBestiaireStore } from '../../stores/index.js';
+
+defineProps({
+  creature: Object
+});
+
+const store = useBestiaireStore();
+</script>
+<template>
+    <!-- Affichage d'une créature -->
+          <article
+            class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-display text-sm tracking-widest text-encre/60">
+                  <creature :id="creature.id" />
+                </p>
+                <h3 class="font-display text-3xl leading-none text-sang">
+                  {{ creature.name }}
+                </h3>
+              </div>
+              <span
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+                >{{ creature.type }}</span
+              >
+            </header>
+            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+              {{ creature.legende }}
+            </p>
+            <dl class="grid grid-cols-3 gap-2 text-center">
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+                <dd class="font-display text-3xl leading-none">{{ creature.PV }}</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+                <dd class="font-display text-3xl leading-none">{{ creature.ATK }}</dd>
+              </div>
+              <div class="border-2 border-encre p-1">
+                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+                <dd class="font-display text-3xl leading-none">{{ creature.DEF }}</dd>
+              </div>
+            </dl>
+            <div class="mt-4 flex gap-2">
+              <button
+              type="button"
+              class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
+            >
+              ♥ En favori
+            </button>
+              <button
+                type="button"
+                aria-label="Bannir La Chose des roseaux"
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+              >
+                ✕ Bannir
+              </button>
+            </div>
+          </article>
+</template>
+<style scoped></style>
+</file>
+
+<file path="src/views/components/FavoriteAside.vue">
+<script setup>
+
+</script>
+<template>
+
+<!-- Résumé des favoris -->
+        <aside
+          class="relative h-fit border-y-4 border-abysse bg-abysse/80 px-9 py-5 lg:sticky lg:top-6"
+        >
+          <div class="film absolute inset-y-0 left-0 w-6" aria-hidden="true"></div>
+          <div class="film absolute inset-y-0 right-0 w-6" aria-hidden="true"></div>
+
+          <p class="font-display text-sm tracking-[0.4em] text-algue">
+            SÉANCE DE MINUIT
+          </p>
+          <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
+          <hr class="my-4 border-papier/20" />
+
+          <ul class="space-y-3">
+            <li class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-xl leading-5 text-ocre">La Chose des roseaux</p>
+                <p class="text-base text-papier/70">♥ 40 · ♠ 12</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Retirer La Chose des roseaux des favoris"
+                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+              >
+                ✕
+              </button>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-xl leading-5 text-ocre">Le Veilleur du phare</p>
+                <p class="text-base text-papier/70">♥ 55 · ♠ 18</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Retirer Le Veilleur du phare des favoris"
+                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+              >
+                ✕
+              </button>
+            </li>
+          </ul>
+
+          <p class="hidden text-papier/70">
+            Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
+          </p>
+
+          <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>FAVORIS</dt>
+              <dd class="text-ocre">2</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>PV TOTAUX</dt>
+              <dd class="text-ocre">95</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>ATTAQUE TOTALE</dt>
+              <dd class="text-ocre">30</dd>
+            </div>
+            <div class="flex justify-between font-display text-xl tracking-widest">
+              <dt>ATTAQUE MOYENNE</dt>
+              <dd class="text-ocre">15.0</dd>
+            </div>
+          </dl>
+        </aside>
+
+</template>
+<style scoped></style>
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+.eslintcache
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Vitest
+__screenshots__/
+
+# Vite
+*.timestamp-*-*.mjs
+</file>
+
+<file path="jsconfig.json">
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}
+</file>
+
+<file path="src/assets/main.css">
+@import "tailwindcss";
+
+@theme {
+    --font-title: "Creepster", cursive;
+    --font-display: "Bebas Neue", sans-serif;
+    --font-type: "Special Elite", monospace;
+  
+    --color-abysse: #050b0a;
+    --color-lac: #0d1f1c;
+    --color-marais: #1f4a42;
+    --color-algue: #6f9a5f;
+    --color-papier: #e8dcb8;
+    --color-encre: #2a1c10;
+    --color-sang: #a31d1d;
+    --color-ocre: #d9a441;
+  }
+  
+body {
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    #1f4a42 0%,
+    #0d1f1c 45%,
+    #050b0a 100%
+  );
+  background-attachment: fixed;
+}
+/* Grain de pellicule */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Vignettage de l'écran de cinéma */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  body::before {
+    animation: flicker 5s ease-in-out infinite;
+  }
+}
+/* Papier jauni */
+.paper {
+  background-color: #e8dcb8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Bords de pellicule */
+.film {
+  background-color: #14120f;
+  background-image: radial-gradient(
+    circle,
+    rgba(232, 220, 184, 0.75) 4px,
+    transparent 5px
+  );
+  background-size: 20px 24px;
+  background-position: center;
+}
+.poster-title {
+  text-shadow: 3px 3px 0 #a31d1d;
+}
+</file>
+
+<file path="src/router/index.js">
+import { createRouter, createWebHashHistory } from 'vue-router'
+import BestiaireView from '../views/BestiaireView.vue'
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: [
+    {
+      path: '/',
+      name: 'Bestiaire',
+      component: () => import('../views/BestiaireView.vue'),
+    },
+  ],
+})
+
+export default router
+</file>
+
+<file path="src/views/components/CreatureList.vue">
+<script setup>
+import CreatureCard from './CreatureCard.vue';
+import {useBestiaireStore} from '../../stores/index.js';
+const store = useBestiaireStore();
+</script>
+
+<template>
+<div class="grid gap-8 sm:grid-cols-2">
+          <!-- Carte 1 -->
+          <creature-card />
+          <!-- Carte 2 -->
+          <creature-card />
+
+          <!-- Carte 3 -->
+          <creature-card />
+
+          <!-- Carte 4 -->
+          <creature-card />
+
+          <!-- Carte 5 -->
+          <creature-card />
+
+          <!-- Carte 6 -->
+          <creature-card />
+
+          </div>
+
+</template>
+<style scoped></style>
+</file>
+
+<file path="README.md">
+# Défi : le Bestiaire du Lac Noir
+
+UE « Framework côté client » (75 34 71 U32 D1) — EAFC Charlemagne — Évaluation
+Session : ⏳ À compléter · Durée : ⏳ À compléter · Remise : ⏳ À compléter
+
+## Le défi
+
+Tu es archiviste d'un cinéma de quartier qui ne projette, depuis les années 50, que des films d'épouvante. Dans la cave, un vieux registre : le Bestiaire du Lac Noir, où dorment les créatures les plus cool et les plus effrayantes de la séance de minuit. Ton travail : en faire une application Vue où l'on consulte les créatures, où l'on choisit ses favoris, et où l'on peut en invoquer de nouvelles.
+
+Tu as déjà fait le même genre de travail avec le panier. Ici, le décor change, pas la façon de raisonner.
+
+## Ce que tu reçois
+
+| Fichier | À quoi il sert |
+|---|---|
+| `template.html` | Une page statique, sans logique, dans l'esprit des affiches de films d'épouvante d'antan. Elle contient les deux écrans. C'est à toi de la transformer en application Vue. |
+| `GPS.md` | Les directions successives, expliquées avec des concepts, sans code. |
+| `README.md` | Ce fichier : le cahier des charges et les règles. |
+
+## Ce qu'il faut construire
+
+### Obligatoire
+
+- [ ] **Écran 1, le bestiaire** : la liste des monstres, affichée sous forme de cartes (nom, type, légende, PV, attaque, défense).
+- [ ] **Favoris** : un bouton sur chaque carte ajoute ou retire le monstre des favoris. L'état est visible sur la carte.
+- [ ] **Bannir** : un bouton supprime un monstre du bestiaire. Si ce monstre était favori, il disparaît aussi des favoris.
+- [ ] **Résumé des favoris** : la liste des favoris, avec le nombre de favoris, le total des PV, le total des attaques et l'attaque moyenne. Chaque ligne permet de retirer un favori.
+- [ ] **Écran 2, le formulaire** : on invoque un nouveau monstre, qui apparaît ensuite dans le bestiaire.
+- [ ] **Deux routes** : une par écran, avec une barre de navigation visible sur les deux.
+- [ ] **Mémoire durable** : après un rechargement de la page, rien n'est perdu (monstres, favoris, monstres invoqués ou bannis).
+- [ ] **Application en ligne**, accessible à une adresse que tu remets.
+
+### Facultatif (degré de maîtrise 4)
+
+Ces pistes demandent de chercher dans la documentation officielle des notions qui n'ont pas été vues en classe :
+
+- un filtre par type de monstre ;
+- un tri (par attaque, par PV…) ;
+- le nombre de favoris affiché dans la barre de navigation ;
+- une page « introuvable » pour une adresse inconnue ;
+- une transition animée entre les deux écrans ;
+- une confirmation avant de bannir.
+
+Tu peux aussi proposer ta propre idée : explique-la au chargé de cours.
+
+## Les règles de l'application
+
+- **Attaque moyenne** : elle vaut 0 s'il n'y a aucun favori, et s'affiche avec une décimale (exemple : `15.0`).
+- **Aucun favori** : le résumé affiche un message encourageant à la place de la liste.
+- **Formulaire** :
+  - le nom est obligatoire (2 à 30 caractères) ;
+  - le type se choisit dans la liste : Lac, Marais, Spectre, Bête, Savant ;
+  - PV : un nombre entre 1 et 200 ;
+  - attaque et défense : un nombre entre 0 et 50 ;
+  - la légende est facultative (80 caractères maximum) ;
+  - une erreur s'affiche clairement près du champ concerné, et le monstre n'est pas créé tant que le formulaire n'est pas valide ;
+  - une fois créé, on revient automatiquement à l'écran 1.
+- **Identifiants** : chaque monstre a un identifiant unique, y compris ceux qu'on invoque.
+
+## Les monstres de départ
+
+| id | Nom | Type | PV | ATK | DEF | Légende |
+|---|---|---|---|---|---|---|
+| 1 | La Chose des roseaux | Marais | 40 | 12 | 6 | Ça bruisse dans les roseaux. Et ce n'est pas le vent. |
+| 2 | Le Veilleur du phare | Spectre | 55 | 18 | 4 | Son faisceau balaie le lac. Il cherche quelqu'un. |
+| 3 | L'Écailleux du lac noir | Lac | 80 | 25 | 15 | Venue des profondeurs, elle n'a jamais pardonné aux baigneurs. |
+| 4 | La Momie du grenier | Spectre | 35 | 15 | 20 | Enroulée de bandelettes, elle attend dans la poussière. |
+| 5 | Le Loup-garou du brouillard | Bête | 120 | 22 | 18 | On l'entend hurler quand la brume monte du marais. |
+| 6 | Le Savant maudit | Savant | 70 | 30 | 10 | Il voulait réveiller les morts. Il a réveillé pire. |
+
+Au premier lancement, aucun monstre n'est en favori. Pour vérifier tes calculs : si tu mets les créatures n° 1 et n° 2 en favoris, tu dois lire 2 favoris, 95 PV, 30 d'attaque totale et 15.0 d'attaque moyenne.
+
+Toutes les créatures sont inventées pour ce défi, dans l'esprit des films de monstres d'autrefois.
+
+## Contraintes techniques
+
+- Vue 3, Composition API, composants monofichiers (`.vue`). Pas d'Options API.
+- Projet créé avec Vite et un gestionnaire de paquets (npm ou yarn).
+- Un store pour les données partagées : Pinia.
+- Deux routes avec Vue Router, en mode « hash » (les adresses contiennent un `#`), pour que l'application fonctionne sur un hébergement statique. Chaque vue est chargée à la demande (chargement paresseux), pas au démarrage.
+- Mémoire durable : à la main ou avec le plugin de persistance de Pinia, au choix. Tu dois pouvoir expliquer ton choix.
+- Mise en forme : Tailwind, comme dans le template. Aucune autre bibliothèque de composants.
+- Projet versionné avec Git et publié sur GitHub, avec des messages de commit lisibles par quelqu'un d'autre.
+- Documentation officielle d'abord : vuejs.org, pinia.vuejs.org, router.vuejs.org, developer.mozilla.org.
+
+## Mise en ligne
+
+Hébergement : Vercel ou Netlify, au choix, relié à ta branche principale : chaque envoi met le site à jour tout seul. Date de remise : ⏳ À compléter. Tu remets l'adresse de l'application en ligne et l'adresse du dépôt.
+
+Avant de remettre : recharge la page sur l'écran 2 directement en ligne, et vérifie que le dernier commit de ta branche principale est bien ce qui est en ligne. Si tout fonctionne, c'est bon.
+
+## Comment tu es évalué·e
+
+Le défi est évalué avec la grille de l'UE. Ce que ça veut dire ici :
+
+| Critère | Ce qui sera regardé |
+|---|---|
+| AA1 [A] | L'application est en ligne. |
+| AA1 [B] | Toutes les fonctionnalités obligatoires ci-dessus marchent. |
+| AA1 [C] | L'application est faite en Vue, avec des composants dynamiques. |
+| AA1 [D] | Un store permet l'accès aux données. |
+| AA1 [E] | Tu peux défendre ton code et le modifier à la demande. |
+| DM1 | Les composants sont découpés logiquement, chacun a une responsabilité claire, le store est bien conçu. |
+| DM2 | Fichiers de production optimisés, projet versionné, mise en ligne automatique. |
+| DM3 | Code lisible, commits partageables. |
+| DM4 | Les fonctionnalités facultatives marchent. |
+
+Un seul critère de l'AA1 non validé empêche la réussite. Les degrés de maîtrise ne comptent que si tout l'AA1 est acquis.
+
+## Règles du jeu
+
+- Tu peux utiliser Internet, la documentation et l'IA. Ce qui est évalué, c'est ta compréhension : tu dois pouvoir expliquer chaque choix et modifier ton code sur demande.
+- Ce que tu remets doit être ton travail.
+
+# Pourquoi je choisis Vercel pour la mise en ligne
+Pour mon projet Vue + Vite, je choisis Vercel (plan gratuit Hobby) plutôt que Netlify. Son offre gratuite est plus adaptée à un développement iteratif : elle propose 100 Go de bande passante par mois et jusqu'à 100 déploiements par jour, sans carte bancaire. À l'inverse, Netlify fonctionne avec un système de 300 crédits mensuels partagés, plus vite consommés lorsqu'on multiplie les commits et tests avant remise. Vercel détecte automatiquement Vite, se lie à ma branche principale GitHub pour déployer à chaque push, et gère parfaitement les routes en mode hash (#) sur un hébergement statique.
+</file>
+
+<file path="src/views/BestiaireView.vue">
+<script setup>
+import CreatureList from './components/CreatureList.vue';
+import FavoriteAside from './components/FavoriteAside.vue';
+
+</script>
+<template>
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <!-- ===== Écran 1 : le bestiaire ===== -->
+      <section id="bestiaire" class="grid gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <div class="mb-8 flex items-end justify-between">
+            <h1 class="poster-title font-title text-4xl text-ocre">Bestiaire</h1>
+            <p class="font-display text-xl tracking-widest text-algue">
+              6 créatures à l'affiche
+            </p>
+          </div>
+
+          <CreatureList />
+        </div>
+
+        <FavoriteAside />
+      </section>
+    </main>
+
+</template>
+<style scoped></style>
+</file>
+
+<file path="src/App.vue">
+<script setup>
+import BestiaireView from './views/BestiaireView.vue';
+import router from './router/index.js';
+
+</script>
+
+<template>
+  <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5"
+      >
+        <a href="#" class="block">
+          <span class="block font-display text-sm tracking-[0.4em] text-algue"
+            >UNE SÉANCE DE MINUIT</span
+          >
+          <span
+            class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
+            >Le Bestiaire du Lac Noir</span
+          >
+        </a>
+        <nav class="flex gap-3 font-display text-xl tracking-widest">
+          <a
+            href="#bestiaire"
+            class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
+            >Bestiaire</a
+          >
+          <a
+            href="#invocation"
+            class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+            >Invoquer</a
+          >
+        </nav>
+      </div>
+    </header>
+    
+    <RouterView />
+
+    <footer class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center">
+      <p class="font-title text-3xl text-ocre">— Fin ? —</p>
+      <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+        EAFC Charlemagne · Défi Framework côté client
+      </p>
+    </footer>
+</template>
+
+<style scoped></style>
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vite App</title>
+  </head>
+  <body class="min-h-screen font-type text-lg text-papier">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+</file>
+
+<file path="vite.config.js">
+import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueDevTools from 'vite-plugin-vue-devtools'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    vue(),
+    vueDevTools(),
+    tailwindcss()
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+})
+</file>
+
+<file path="src/main.js">
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import { createPinia } from 'pinia'
+import './assets/main.css'
+
+
+const pinia = createPinia()
+
+createApp(App).use(router).use(pinia).mount('#app')
+</file>
+
+<file path="package.json">
+{
+  "name": "le-bestiaire-du-lac-noir",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "pinia": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "rc",
+    "vue-router": "^5.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "overrides": {
+    "vue": "rc",
+    "@vue/compiler-core": "rc",
+    "@vue/compiler-dom": "rc",
+    "@vue/compiler-sfc": "rc",
+    "@vue/compiler-ssr": "rc",
+    "@vue/compiler-vapor": "rc",
+    "@vue/reactivity": "rc",
+    "@vue/runtime-core": "rc",
+    "@vue/runtime-dom": "rc",
+    "@vue/runtime-vapor": "rc",
+    "@vue/server-renderer": "rc",
+    "@vue/shared": "rc",
+    "@vue/compat": "rc"
+  }
+}
+</file>
+
+</files>
