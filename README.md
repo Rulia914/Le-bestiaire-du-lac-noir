@@ -89,6 +89,12 @@ Hébergement : Vercel ou Netlify, au choix, relié à ta branche principale : ch
 
 Avant de remettre : recharge la page sur l'écran 2 directement en ligne, et vérifie que le dernier commit de ta branche principale est bien ce qui est en ligne. Si tout fonctionne, c'est bon.
 
+## Adresse de l'application 
+https://le-bestiaire-du-lac-noir-cyan.vercel.app/#/
+
+## Adresse du dépôt
+https://github.com/Rulia914/Le-bestiaire-du-lac-noir
+
 ## Comment tu es évalué·e
 
 Le défi est évalué avec la grille de l'UE. Ce que ça veut dire ici :
