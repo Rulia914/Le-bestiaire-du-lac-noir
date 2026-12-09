@@ -1,11 +1,53 @@
-<script setup></script>
+<script setup>
+import { ref } from 'vue';
+import { useBestiaireStore } from '../stores/index.js';
+import { useRouter } from 'vue-router';
+
+const store = useBestiaireStore();
+const router = useRouter();
+
+const name = ref('');
+const type = ref('');
+const PV = ref(null);
+const ATK = ref(null);
+const DEF = ref(null);
+const legende = ref('');
+const nameError = ref('');
+
+function onSubmit() {
+  const alreadyExists = store.Bestiaire.some(
+    (creature) => creature.name.trim().toLowerCase() === name.value.trim().toLowerCase()
+  );
+
+  if (alreadyExists) {
+    nameError.value = 'Ce nom existe déjà dans le Bestiaire.';
+    return;
+  }
+
+  nameError.value = '';
+
+  const creatureData = {
+    name: name.value,
+    type: type.value,
+    PV: PV.value,
+    ATK: ATK.value,
+    DEF: DEF.value,
+    legende: legende.value,
+  };
+
+  store.invocateCreature(creatureData);
+  router.push('/');
+}
+</script>
+
 <template>
-<section id="invocation" class="mx-auto mt-20 max-w-xl">
+  <section id="invocation" class="mx-auto mt-20 max-w-xl">
     <h1 class="poster-title mb-8 font-title text-4xl text-ocre">
       Invoquer une créature
     </h1>
 
     <form
+      @submit.prevent="onSubmit"
       class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
     >
       <span
@@ -19,11 +61,14 @@
         >
         <input
           id="nom"
+          v-model.lazy="name"
           type="text"
           placeholder="Ex. : L'Ombre du ponton"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
         />
-        <p class="mt-1 text-base text-sang">⚠ Le nom est obligatoire.</p>
+        <p v-if="nameError" class="mt-1 text-base text-sang">
+          ⚠ {{ nameError }}
+        </p>
       </div>
 
       <div>
@@ -32,6 +77,7 @@
         >
         <select
           id="type"
+          v-model.lazy="type"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         >
           <option>Lac</option>
@@ -49,6 +95,7 @@
           >
           <input
             id="pv"
+            v-model.lazy.number="PV"
             type="number"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
@@ -59,6 +106,7 @@
           >
           <input
             id="atk"
+            v-model.lazy.number="ATK"
             type="number"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
@@ -69,6 +117,7 @@
           >
           <input
             id="def"
+            v-model.lazy.number="DEF"
             type="number"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
@@ -83,6 +132,7 @@
         >
         <textarea
           id="legende"
+          v-model.lazy="legende"
           rows="3"
           placeholder="Une phrase qui fait frissonner…"
           class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
@@ -103,4 +153,5 @@
     </form>
   </section>
 </template>
+
 <style scoped></style>

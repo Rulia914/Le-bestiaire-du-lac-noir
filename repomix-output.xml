@@ -57,6 +57,7 @@ src/
       CreatureList.vue
       FavoriteAside.vue
     BestiaireView.vue
+    InvocationView.vue
   App.vue
   main.js
 .gitignore
@@ -968,217 +969,150 @@ Le schéma `schema-composants.png` (ou `.svg`) montre les routes, les vues charg
 </html>
 </file>
 
-<file path="src/stores/index.js">
-import { defineStore } from 'pinia'
-
-export const useBestiaireStore = defineStore('creatures', {
-  state: () => ({
-    Bestiaire: [
-      {
-        id: 1,
-        name: 'La Chose des roseaux',
-        type: 'Marais',
-        PV: 40,
-        ATK: 12,
-        DEF: 6,
-        legende: "Ça bruisse dans les roseaux. Et ce n'est pas le vent.",
-        isFavorite: false,
-      },
-      {
-        id: 2,
-        name: 'Le Veilleur du phare',
-        type: 'Spectre',
-        PV: 55,
-        ATK: 18,
-        DEF: 4,
-        legende: "Son faisceau balaie le lac. Il cherche quelqu'un.",
-        isFavorite: false,
-      },
-      {
-        id: 3,
-        name: "L'Écailleux du Lac noir",
-        type: 'Lac',
-        PV: 80,
-        ATK: 25,
-        DEF: 15,
-        legende: "Venue des profondeurs, elle n'a jamais pardonné aux plongeurs.",
-        isFavorite: false,
-      },
-      {
-        id: 4,
-        name: 'La Momie du grenier',
-        type: 'Spectre',
-        PV: 35,
-        ATK: 15,
-        DEF: 20,
-        legende: 'Enroulée de bandelettes, elle attend dans la poussière.',
-        isFavorite: false,
-      },
-      {
-        id: 5,
-        name: 'Le Loup-garou du brouillard',
-        type: 'Bête',
-        PV: 120,
-        ATK: 22,
-        DEF: 18,
-        legende: "On l'entend hurler quand la brume monte du marais.",
-        isFavorite: false,
-      },
-      {
-        id: 6,
-        name: 'Le Savant maudit',
-        type: 'Savant',
-        PV: 70,
-        ATK: 30,
-        DEF: 10,
-        legende: 'Il voulait réveiller les morts. Il a réveillé pire.',
-        isFavorite: false,
-      },
-    ],
-  }),
-
-})
-</file>
-
-<file path="src/views/components/CreatureCard.vue">
+<file path="src/views/InvocationView.vue">
 <script setup>
-import { useBestiaireStore } from '../../stores/index.js';
-
-defineProps({
-  creature: Object
-});
+import { ref } from 'vue';
+import { useBestiaireStore } from '../stores/index.js';
+import { useRouter } from 'vue-router'
 
 const store = useBestiaireStore();
+const router = useRouter()
+
+const name = ref('')
+const type = ref('')
+const PV = ref(null)
+const ATK = ref(null)
+const DEF = ref(null)
+const legende = ref('')
+
+function onSubmit() {
+  const creatureData = {
+    name: name.value,
+    type: type.value,
+    PV: PV.value,
+    ATK: ATK.value,
+    DEF: DEF.value,
+    legende: legende.value,
+  }
+
+  store.invocateCreature(creatureData)
+  router.push('/')
+  
+}
 </script>
+
 <template>
-    <!-- Affichage d'une créature -->
-          <article
-            class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
-          >
-            <header class="flex items-start justify-between gap-2">
-              <div>
-                <p class="font-display text-sm tracking-widest text-encre/60">
-                  <creature :id="creature.id" />
-                </p>
-                <h3 class="font-display text-3xl leading-none text-sang">
-                  {{ creature.name }}
-                </h3>
-              </div>
-              <span
-                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
-                >{{ creature.type }}</span
-              >
-            </header>
-            <p class="my-3 border-y border-encre/30 py-2 text-base italic">
-              {{ creature.legende }}
-            </p>
-            <dl class="grid grid-cols-3 gap-2 text-center">
-              <div class="border-2 border-encre p-1">
-                <dt class="font-display text-sm tracking-widest">♥ PV</dt>
-                <dd class="font-display text-3xl leading-none">{{ creature.PV }}</dd>
-              </div>
-              <div class="border-2 border-encre p-1">
-                <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
-                <dd class="font-display text-3xl leading-none">{{ creature.ATK }}</dd>
-              </div>
-              <div class="border-2 border-encre p-1">
-                <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
-                <dd class="font-display text-3xl leading-none">{{ creature.DEF }}</dd>
-              </div>
-            </dl>
-            <div class="mt-4 flex gap-2">
-              <button
-              type="button"
-              class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
-            >
-              ♥ En favori
-            </button>
-              <button
-                type="button"
-                aria-label="Bannir La Chose des roseaux"
-                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
-              >
-                ✕ Bannir
-              </button>
-            </div>
-          </article>
-</template>
-<style scoped></style>
-</file>
+  <section id="invocation" class="mx-auto mt-20 max-w-xl">
+    <h1 class="poster-title mb-8 font-title text-4xl text-ocre">
+      Invoquer une créature
+    </h1>
 
-<file path="src/views/components/FavoriteAside.vue">
-<script setup>
+    <form
+      @submit.prevent="onSubmit"
+      class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
+    >
+      <span
+        class="absolute -top-5 right-4 rotate-6 border-4 border-sang bg-papier px-3 py-1 font-display text-xl tracking-widest text-sang"
+        >DOSSIER CONFIDENTIEL</span
+      >
 
-</script>
-<template>
-
-<!-- Résumé des favoris -->
-        <aside
-          class="relative h-fit border-y-4 border-abysse bg-abysse/80 px-9 py-5 lg:sticky lg:top-6"
+      <div>
+        <label for="nom" class="block font-display text-xl tracking-widest"
+          >Nom</label
         >
-          <div class="film absolute inset-y-0 left-0 w-6" aria-hidden="true"></div>
-          <div class="film absolute inset-y-0 right-0 w-6" aria-hidden="true"></div>
+        <input
+          id="nom"
+          v-model.lazy="name"
+          type="text"
+          placeholder="Ex. : L'Ombre du ponton"
+          class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+        />
+        <p class="mt-1 text-base text-sang">⚠ Le nom est obligatoire.</p>
+      </div>
 
-          <p class="font-display text-sm tracking-[0.4em] text-algue">
-            SÉANCE DE MINUIT
-          </p>
-          <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
-          <hr class="my-4 border-papier/20" />
+      <div>
+        <label for="type" class="block font-display text-xl tracking-widest"
+          >Type</label
+        >
+        <select
+          id="type"
+          v-model.lazy="type"
+          class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+        >
+          <option>Lac</option>
+          <option>Marais</option>
+          <option>Spectre</option>
+          <option>Bête</option>
+          <option>Savant</option>
+        </select>
+      </div>
 
-          <ul class="space-y-3">
-            <li class="flex items-center justify-between gap-2">
-              <div>
-                <p class="font-display text-xl leading-5 text-ocre">La Chose des roseaux</p>
-                <p class="text-base text-papier/70">♥ 40 · ♠ 12</p>
-              </div>
-              <button
-                type="button"
-                aria-label="Retirer La Chose des roseaux des favoris"
-                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
-              >
-                ✕
-              </button>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <div>
-                <p class="font-display text-xl leading-5 text-ocre">Le Veilleur du phare</p>
-                <p class="text-base text-papier/70">♥ 55 · ♠ 18</p>
-              </div>
-              <button
-                type="button"
-                aria-label="Retirer Le Veilleur du phare des favoris"
-                class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
-              >
-                ✕
-              </button>
-            </li>
-          </ul>
+      <div class="grid grid-cols-3 gap-4">
+        <div>
+          <label for="pv" class="block font-display text-xl tracking-widest"
+            >♥ PV</label
+          >
+          <input
+            id="pv"
+            v-model.lazy.number="PV"
+            type="number"
+            class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="atk" class="block font-display text-xl tracking-widest"
+            >♠ Attaque</label
+          >
+          <input
+            id="atk"
+            v-model.lazy.number="ATK"
+            type="number"
+            class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="def" class="block font-display text-xl tracking-widest"
+            >♦ Défense</label
+          >
+          <input
+            id="def"
+            v-model.lazy.number="DEF"
+            type="number"
+            class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+          />
+        </div>
+      </div>
 
-          <p class="hidden text-papier/70">
-            Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
-          </p>
+      <div>
+        <label
+          for="legende"
+          class="block font-display text-xl tracking-widest"
+          >Légende (facultatif)</label
+        >
+        <textarea
+          id="legende"
+          v-model.lazy="legende"
+          rows="3"
+          placeholder="Une phrase qui fait frissonner…"
+          class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+        ></textarea>
+      </div>
 
-          <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
-            <div class="flex justify-between font-display text-xl tracking-widest">
-              <dt>FAVORIS</dt>
-              <dd class="text-ocre">2</dd>
-            </div>
-            <div class="flex justify-between font-display text-xl tracking-widest">
-              <dt>PV TOTAUX</dt>
-              <dd class="text-ocre">95</dd>
-            </div>
-            <div class="flex justify-between font-display text-xl tracking-widest">
-              <dt>ATTAQUE TOTALE</dt>
-              <dd class="text-ocre">30</dd>
-            </div>
-            <div class="flex justify-between font-display text-xl tracking-widest">
-              <dt>ATTAQUE MOYENNE</dt>
-              <dd class="text-ocre">15.0</dd>
-            </div>
-          </dl>
-        </aside>
-
+      <div class="flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          class="border-2 border-sang bg-sang px-5 py-2 font-display text-2xl tracking-widest text-papier hover:brightness-110"
+        >
+          ☠ Invoquer
+        </button>
+        <a href="#bestiaire" class="text-encre/70 hover:text-sang"
+          >← Retour au bestiaire</a
+        >
+      </div>
+    </form>
+  </section>
 </template>
+
 <style scoped></style>
 </file>
 
@@ -1321,52 +1255,208 @@ body::after {
 }
 </file>
 
-<file path="src/router/index.js">
-import { createRouter, createWebHashHistory } from 'vue-router'
-import BestiaireView from '../views/BestiaireView.vue'
+<file path="src/stores/index.js">
+import { defineStore } from 'pinia'
 
-const router = createRouter({
-  history: createWebHashHistory(),
-  routes: [
-    {
-      path: '/',
-      name: 'Bestiaire',
-      component: () => import('../views/BestiaireView.vue'),
+export const useBestiaireStore = defineStore('creatures', {
+  state: () => ({
+    Bestiaire: [
+      {
+        id: 1,
+        name: 'La Chose des roseaux',
+        type: 'Marais',
+        PV: 40,
+        ATK: 12,
+        DEF: 6,
+        legende: "Ça bruisse dans les roseaux. Et ce n'est pas le vent.",
+        isFavorite: false,
+      },
+      {
+        id: 2,
+        name: 'Le Veilleur du phare',
+        type: 'Spectre',
+        PV: 55,
+        ATK: 18,
+        DEF: 4,
+        legende: "Son faisceau balaie le lac. Il cherche quelqu'un.",
+        isFavorite: false,
+      },
+      {
+        id: 3,
+        name: "L'Écailleux du Lac noir",
+        type: 'Lac',
+        PV: 80,
+        ATK: 25,
+        DEF: 15,
+        legende: "Venue des profondeurs, elle n'a jamais pardonné aux plongeurs.",
+        isFavorite: false,
+      },
+      {
+        id: 4,
+        name: 'La Momie du grenier',
+        type: 'Spectre',
+        PV: 35,
+        ATK: 15,
+        DEF: 20,
+        legende: 'Enroulée de bandelettes, elle attend dans la poussière.',
+        isFavorite: false,
+      },
+      {
+        id: 5,
+        name: 'Le Loup-garou du brouillard',
+        type: 'Bête',
+        PV: 120,
+        ATK: 22,
+        DEF: 18,
+        legende: "On l'entend hurler quand la brume monte du marais.",
+        isFavorite: false,
+      },
+      {
+        id: 6,
+        name: 'Le Savant maudit',
+        type: 'Savant',
+        PV: 70,
+        ATK: 30,
+        DEF: 10,
+        legende: 'Il voulait réveiller les morts. Il a réveillé pire.',
+        isFavorite: false,
+      },
+    ],
+  }),
+  getters: {
+    favorites(state) {
+      return state.Bestiaire.filter(
+        creature => creature.isFavorite
+      )
     },
-  ],
+  
+    favoriteCount() {
+      return this.favorites.length
+    },
+  
+    totalPV() {
+      return this.favorites.reduce(
+        (total, creature) => total + creature.PV,
+        0
+      )
+    },
+  
+    totalATK() {
+      return this.favorites.reduce(
+        (total, creature) => total + creature.ATK,
+        0
+      )
+    },
+  
+    averageATK() {
+      if (this.favoriteCount === 0) return 0
+  
+      return (
+        this.totalATK /
+        this.favoriteCount
+      ).toFixed(1)
+    }
+  },
+  
+actions:{
+  toggleFavoriteById(id) {
+    const creature = this.Bestiaire.find((item) => item.id === id);
+  if (!creature) return;
+  creature.isFavorite = !creature.isFavorite;
+  },
+  deleteOneById(id) {
+    const index = this.Bestiaire.findIndex((item) => item.id === id);
+  if (index === -1) return;
+  this.Bestiaire.splice(index, 1);
+  },
+  invocateCreature(dataForm) {
+    if (!dataForm) return
+    const maxId = this.Bestiaire.reduce(
+      (max, item) => (typeof item.id === 'number' && item.id > max ? item.id : max),
+      0
+    )
+  //Je détermine l'id 
+    const newCreature = {
+      ...dataForm,
+      id: maxId + 1,
+      isFavorite: false,
+    }
+  //Je récupère les données
+    this.Bestiaire.push(newCreature)
+  }
+  //Je les envoie dans le bestiaire
+}
 })
-
-export default router
 </file>
 
-<file path="src/views/components/CreatureList.vue">
+<file path="src/views/components/FavoriteAside.vue">
 <script setup>
-import CreatureCard from './CreatureCard.vue';
-import {useBestiaireStore} from '../../stores/index.js';
+import { useBestiaireStore } from "../../stores";
+
 const store = useBestiaireStore();
 </script>
-
 <template>
-<div class="grid gap-8 sm:grid-cols-2">
-          <!-- Carte 1 -->
-          <creature-card />
-          <!-- Carte 2 -->
-          <creature-card />
+  <!-- Résumé des favoris -->
+  <aside
+    class="relative h-fit border-y-4 border-abysse bg-abysse/80 px-9 py-5 lg:sticky lg:top-6"
+  >
+    <div class="film absolute inset-y-0 left-0 w-6" aria-hidden="true"></div>
+    <div class="film absolute inset-y-0 right-0 w-6" aria-hidden="true"></div>
 
-          <!-- Carte 3 -->
-          <creature-card />
+    <p class="font-display text-sm tracking-[0.4em] text-algue">
+      SÉANCE DE MINUIT
+    </p>
+    <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
+    <hr class="my-4 border-papier/20" />
 
-          <!-- Carte 4 -->
-          <creature-card />
+    <ul v-if="store.favorites.length" class="space-y-3">
+      <li
+        v-for="creature in store.favorites"
+        :key="creature.id"
+        class="flex items-center justify-between gap-2"
+      >
+        <div>
+          <p class="font-display text-xl leading-5 text-ocre">
+            {{ creature.name }}
+          </p>
 
-          <!-- Carte 5 -->
-          <creature-card />
+          <p class="text-base text-papier/70">
+            ♥ {{ creature.PV }} · ♠ {{ creature.ATK }}
+          </p>
+        </div>
 
-          <!-- Carte 6 -->
-          <creature-card />
+        <button
+          type="button"
+          class="border border-papier/40 px-2"
+          @click="store.toggleFavoriteById(creature.id)"
+        >
+          ✕
+        </button>
+      </li>
+    </ul>
+    <p v-else class="text-papier/70">
+      Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
+    </p>
 
-          </div>
-
+    <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>FAVORIS</dt>
+        <dd class="text-ocre">{{ store.favoriteCount }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>PV TOTAUX</dt>
+        <dd class="text-ocre">{{ store.totalPV }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>ATTAQUE TOTALE</dt>
+        <dd class="text-ocre">{{ store.totalATK }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>ATTAQUE MOYENNE</dt>
+        <dd class="text-ocre">{{ store.averageATK }}</dd>
+      </div>
+    </dl>
+  </aside>
 </template>
 <style scoped></style>
 </file>
@@ -1490,6 +1580,49 @@ Un seul critère de l'AA1 non validé empêche la réussite. Les degrés de maî
 Pour mon projet Vue + Vite, je choisis Vercel (plan gratuit Hobby) plutôt que Netlify. Son offre gratuite est plus adaptée à un développement iteratif : elle propose 100 Go de bande passante par mois et jusqu'à 100 déploiements par jour, sans carte bancaire. À l'inverse, Netlify fonctionne avec un système de 300 crédits mensuels partagés, plus vite consommés lorsqu'on multiplie les commits et tests avant remise. Vercel détecte automatiquement Vite, se lie à ma branche principale GitHub pour déployer à chaque push, et gère parfaitement les routes en mode hash (#) sur un hébergement statique.
 </file>
 
+<file path="src/router/index.js">
+import { createRouter, createWebHashHistory } from 'vue-router'
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: [
+    {
+      path: '/',
+      name: 'Bestiaire',
+      component: () => import('../views/BestiaireView.vue'),
+    },
+    {
+      path: '/Invoquer',
+      name: 'Invocation',
+      component: () => import('../views/InvocationView.vue'),
+    },
+  ],
+})
+
+export default router
+</file>
+
+<file path="src/views/components/CreatureList.vue">
+<script setup>
+import CreatureCard from './CreatureCard.vue';
+import {useBestiaireStore} from '../../stores/index.js';
+const store = useBestiaireStore();
+</script>
+
+<template>
+<div class="grid gap-8 sm:grid-cols-2">
+          <!-- Carte 1 -->
+          <CreatureCard
+      v-for="creature in store.Bestiaire"
+      :key="creature.id"
+      :creature="creature"
+    />
+    </div>
+
+</template>
+<style scoped></style>
+</file>
+
 <file path="src/views/BestiaireView.vue">
 <script setup>
 import CreatureList from './components/CreatureList.vue';
@@ -1516,55 +1649,6 @@ import FavoriteAside from './components/FavoriteAside.vue';
     </main>
 
 </template>
-<style scoped></style>
-</file>
-
-<file path="src/App.vue">
-<script setup>
-import BestiaireView from './views/BestiaireView.vue';
-import router from './router/index.js';
-
-</script>
-
-<template>
-  <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
-      <div
-        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5"
-      >
-        <a href="#" class="block">
-          <span class="block font-display text-sm tracking-[0.4em] text-algue"
-            >UNE SÉANCE DE MINUIT</span
-          >
-          <span
-            class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
-            >Le Bestiaire du Lac Noir</span
-          >
-        </a>
-        <nav class="flex gap-3 font-display text-xl tracking-widest">
-          <a
-            href="#bestiaire"
-            class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
-            >Bestiaire</a
-          >
-          <a
-            href="#invocation"
-            class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
-            >Invoquer</a
-          >
-        </nav>
-      </div>
-    </header>
-    
-    <RouterView />
-
-    <footer class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center">
-      <p class="font-title text-3xl text-ocre">— Fin ? —</p>
-      <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
-        EAFC Charlemagne · Défi Framework côté client
-      </p>
-    </footer>
-</template>
-
 <style scoped></style>
 </file>
 
@@ -1604,6 +1688,59 @@ export default defineConfig({
     },
   },
 })
+</file>
+
+<file path="src/App.vue">
+<script setup>
+import BestiaireView from "./views/BestiaireView.vue";
+import router from "./router/index.js";
+</script>
+
+<template>
+  <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
+    <div
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5"
+    >
+      <a href="#" class="block">
+        <span class="block font-display text-sm tracking-[0.4em] text-algue"
+          >UNE SÉANCE DE MINUIT</span
+        >
+        <span
+          class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
+          >Le Bestiaire du Lac Noir</span
+        >
+      </a>
+      <nav class="flex gap-3 font-display text-xl tracking-widest">
+        <RouterLink
+          to="/"
+          class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
+        >
+          Bestiaire
+        </RouterLink>
+
+        <RouterLink
+          to="/Invoquer"
+          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+        >
+          Invoquer
+        </RouterLink>
+      </nav>
+    </div>
+  </header>
+
+  <RouterView />
+
+  <footer
+    class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center"
+  >
+    <p class="font-title text-3xl text-ocre">— Fin ? —</p>
+    <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+      EAFC Charlemagne · Défi Framework côté client
+    </p>
+  </footer>
+</template>
+
+<style scoped></style>
 </file>
 
 <file path="src/main.js">
@@ -1661,6 +1798,83 @@ createApp(App).use(router).use(pinia).mount('#app')
     "@vue/compat": "rc"
   }
 }
+</file>
+
+<file path="src/views/components/CreatureCard.vue">
+<script setup>
+defineProps({
+  creature: Object,
+});
+import { useBestiaireStore } from "../../stores/index.js";
+
+const store = useBestiaireStore();
+</script>
+<template>
+  <!-- Affichage d'une créature -->
+  <article
+    class="paper -rotate-1 border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+  >
+    <header class="flex items-start justify-between gap-2">
+      <div>
+        <p class="font-display text-sm tracking-widest text-encre/60">
+          {{ creature.id }}
+        </p>
+        <h3 class="font-display text-3xl leading-none text-sang">
+          {{ creature.name }}
+        </h3>
+      </div>
+      <span
+        class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+        >{{ creature.type }}</span
+      >
+    </header>
+    <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+      {{ creature.legende }}
+    </p>
+    <dl class="grid grid-cols-3 gap-2 text-center">
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+        <dd class="font-display text-3xl leading-none">{{ creature.PV }}</dd>
+      </div>
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+        <dd class="font-display text-3xl leading-none">{{ creature.ATK }}</dd>
+      </div>
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+        <dd class="font-display text-3xl leading-none">{{ creature.DEF }}</dd>
+      </div>
+    </dl>
+    <div class="mt-4 flex gap-2">
+      <button
+        v-if="creature.isFavorite"
+        type="button"
+        class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
+        @click="store.toggleFavoriteById(creature.id)"
+      >
+        ♥ En favori
+      </button>
+
+      <button
+        v-else
+        type="button"
+        class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+        @click="store.toggleFavoriteById(creature.id)"
+      >
+        ♡ Mettre en favori
+      </button>
+      <button
+        type="button"
+        aria-label="Bannir La Chose des roseaux"
+        class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+        @click="store.deleteOneById(creature.id)"
+      >
+        ✕ Bannir
+      </button>
+    </div>
+  </article>
+</template>
+<style scoped></style>
 </file>
 
 </files>

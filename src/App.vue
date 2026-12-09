@@ -26,7 +26,7 @@ import router from "./router/index.js";
         </RouterLink>
 
         <RouterLink
-          to="/invoquer"
+          to="/Invoquer"
           class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
         >
           Invoquer

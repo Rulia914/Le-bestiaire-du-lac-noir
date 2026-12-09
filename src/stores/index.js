@@ -110,6 +110,22 @@ actions:{
     const index = this.Bestiaire.findIndex((item) => item.id === id);
   if (index === -1) return;
   this.Bestiaire.splice(index, 1);
+  },
+  invocateCreature(dataForm) {
+    if (!dataForm) return
+    const maxId = this.Bestiaire.reduce(
+      (max, item) => (typeof item.id === 'number' && item.id > max ? item.id : max),
+      0
+    )
+  //Je détermine l'id 
+    const newCreature = {
+      ...dataForm,
+      id: maxId + 1,
+      isFavorite: false,
+    }
+  //Je récupère les données
+    this.Bestiaire.push(newCreature)
   }
+  //Je les envoie dans le bestiaire
 }
 })
