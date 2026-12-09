@@ -6,6 +6,8 @@ import { useRouter } from 'vue-router';
 const store = useBestiaireStore();
 const router = useRouter();
 
+const validTypes = ['Lac', 'Marais', 'Spectre', 'Bête', 'Savant'];
+
 const name = ref('');
 const type = ref('');
 const PV = ref(null);
@@ -13,8 +15,14 @@ const ATK = ref(null);
 const DEF = ref(null);
 const legende = ref('');
 const nameError = ref('');
-
+ 
 function onSubmit() {
+  nameError.value =''
+  const cleanName = name.value.trim() 
+  if (cleanName.length < 2 || cleanName.length > 30) {
+    nameError.value = 'Le nom doit contenir entre 2 et 30 caractères.';
+    return;
+  }
   const alreadyExists = store.Bestiaire.some(
     (creature) => creature.name.trim().toLowerCase() === name.value.trim().toLowerCase()
   );
@@ -24,15 +32,13 @@ function onSubmit() {
     return;
   }
 
-  nameError.value = '';
-
   const creatureData = {
-    name: name.value,
+    name: cleanName,
     type: type.value,
     PV: PV.value,
     ATK: ATK.value,
     DEF: DEF.value,
-    legende: legende.value,
+    legende: legende.value.trim(),
   };
 
   store.invocateCreature(creatureData);
@@ -63,6 +69,9 @@ function onSubmit() {
           id="nom"
           v-model.lazy="name"
           type="text"
+          required
+          minlength="2"
+          maxlength="30"
           placeholder="Ex. : L'Ombre du ponton"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
         />
@@ -78,14 +87,14 @@ function onSubmit() {
         <select
           id="type"
           v-model.lazy="type"
+          required
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         >
-          <option>Lac</option>
-          <option>Marais</option>
-          <option>Spectre</option>
-          <option>Bête</option>
-          <option>Savant</option>
+        <option v-for="type in validTypes" :key="type" :value="type">
+            {{ type }}
+          </option>
         </select>
+        
       </div>
 
       <div class="grid grid-cols-3 gap-4">
@@ -97,8 +106,12 @@ function onSubmit() {
             id="pv"
             v-model.lazy.number="PV"
             type="number"
+            required
+            min="1"
+            max="200"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
+         
         </div>
         <div>
           <label for="atk" class="block font-display text-xl tracking-widest"
@@ -108,8 +121,12 @@ function onSubmit() {
             id="atk"
             v-model.lazy.number="ATK"
             type="number"
+            required
+            min="0"
+            max="50"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
+          
         </div>
         <div>
           <label for="def" class="block font-display text-xl tracking-widest"
@@ -119,8 +136,12 @@ function onSubmit() {
             id="def"
             v-model.lazy.number="DEF"
             type="number"
+            required
+            min="0"
+            max="50"
             class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
           />
+          
         </div>
       </div>
 
@@ -133,6 +154,7 @@ function onSubmit() {
         <textarea
           id="legende"
           v-model.lazy="legende"
+          maxlength="80"
           rows="3"
           placeholder="Une phrase qui fait frissonner…"
           class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
@@ -146,9 +168,9 @@ function onSubmit() {
         >
           ☠ Invoquer
         </button>
-        <a href="#bestiaire" class="text-encre/70 hover:text-sang"
-          >← Retour au bestiaire</a
-        >
+        <RouterLink to="/" class="text-encre/70 hover:text-sang">
+          ← Retour au bestiaire
+        </RouterLink>
       </div>
     </form>
   </section>

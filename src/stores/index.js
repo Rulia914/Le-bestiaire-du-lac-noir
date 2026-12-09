@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 
 const storageKey = 'bestiaryData'
+const lastIdStorageKey = 'bestiaryLastId'
 
 const defaultBestiary = [
   {
@@ -65,7 +66,6 @@ const defaultBestiary = [
   },
 ]
 
-
 function loadBestiary() {
   const savedCreatures = localStorage.getItem(storageKey)
   if (!savedCreatures) return defaultBestiary
@@ -76,82 +76,93 @@ function loadBestiary() {
     return defaultBestiary
   }
 }
+
+function loadLastId(creatures) {
+  const maxCurrentId = creatures.reduce(
+    (highestId, creature) => Math.max(highestId, creature.id),
+    0
+  )
+  const savedLastId = Number(localStorage.getItem(lastIdStorageKey))
+
+  return Number.isSafeInteger(savedLastId)
+    ? Math.max(maxCurrentId, savedLastId)
+    : maxCurrentId
+}
+
 export const useBestiaireStore = defineStore('creatures', {
-  state: () => ({
-    Bestiaire: loadBestiary(),
-  }),
+  state: () => {
+    const Bestiaire = loadBestiary()
+    return {
+      Bestiaire,
+      lastId: loadLastId(Bestiaire),
+    }
+  },
   getters: {
+    creatureCount: (state) => state.Bestiaire.length,
+
     favorites(state) {
       return state.Bestiaire.filter(
         creature => creature.isFavorite
       )
     },
-  
-    favoriteCount() {
-      return this.favorites.length
+
+    favoriteCount(state) {
+      return state.Bestiaire.filter(creature => creature.isFavorite).length
     },
-  
-    totalPV() {
-      return this.favorites.reduce(
-        (total, creature) => total + creature.PV,
-        0
-      )
+
+    totalPV(state) {
+      return state.Bestiaire
+        .filter(creature => creature.isFavorite)
+        .reduce((somme, creature) => somme + creature.PV, 0)
     },
-  
-    totalATK() {
-      return this.favorites.reduce(
-        (total, creature) => total + creature.ATK,
-        0
-      )
+
+    totalATK(state) {
+      return state.Bestiaire
+        .filter(creature => creature.isFavorite)
+        .reduce((somme, creature) => somme + creature.ATK, 0)
     },
-  
+
     averageATK() {
-      if (this.favoriteCount === 0) return 0
-  
-      return (
-        this.totalATK /
-        this.favoriteCount
-      ).toFixed(1)
-    }
-  },
-  
-  actions: {
-    loadBestiary() {
-      const savedCreatures = localStorage.getItem(storageKey)
-      if (!savedCreatures) return defaultBestiary
+      const favoriteCount = this.favoriteCount
+      return favoriteCount === 0
+        ? 0
+        : this.totalATK / favoriteCount
     },
+  },
+
+  actions: {
     toggleFavoriteById(id) {
       const creature = this.Bestiaire.find((item) => item.id === id)
       if (!creature) return
       creature.isFavorite = !creature.isFavorite
       this.saveBestiary()
     },
-  
+
     deleteOneById(id) {
       const index = this.Bestiaire.findIndex((item) => item.id === id)
       if (index === -1) return
       this.Bestiaire.splice(index, 1)
       this.saveBestiary()
     },
-  
+
     invocateCreature(dataForm) {
       if (!dataForm) return
-      const maxId = this.Bestiaire.reduce(
-        (max, item) => (typeof item.id === 'number' && item.id > max ? item.id : max),
-        0
-      )
+
+      this.lastId += 1
+
       const newCreature = {
         ...dataForm,
-        id: maxId + 1,
+        id: this.lastId,
         isFavorite: false,
       }
 
       this.Bestiaire.push(newCreature)
       this.saveBestiary()
     },
-  
+
     saveBestiary() {
-      localStorage.setItem('bestiaryData', JSON.stringify(this.Bestiaire))
+      localStorage.setItem(storageKey, JSON.stringify(this.Bestiaire))
+      localStorage.setItem(lastIdStorageKey, String(this.lastId))
     },
   }
 })

@@ -1,6 +1,7 @@
 <script setup>
-import BestiaireView from "./views/BestiaireView.vue";
-import router from "./router/index.js";
+import { useBestiaireStore } from './stores/index.js';
+
+const store = useBestiaireStore();
 </script>
 
 <template>
@@ -22,7 +23,10 @@ import router from "./router/index.js";
           to="/"
           class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
         >
-          Bestiaire
+          <span>Bestiaire</span>
+          <span>
+            ♥ {{ store.favoriteCount }}
+          </span>
         </RouterLink>
 
         <RouterLink
